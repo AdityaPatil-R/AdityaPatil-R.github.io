@@ -1,0 +1,332 @@
+/* ==========================================================================
+   ADITYA PATIL — SITE STYLES
+   A monospace "typed document" look. Spacing is in multiples of the
+   line height (var(--lh)) so blocks stack evenly.
+   ========================================================================== */
+
+:root {
+    --fs: 15px;
+    --lh: 21px;
+    --measure: 76ch;          /* text column width */
+    --gutter: 24px;           /* side padding */
+
+    --paper: #ffffff;
+    --ink: #111111;
+    --muted: #6b6b6b;           /* 5.3:1 on white, passes WCAG AA */
+    --faint: #d6d6d6;
+
+    --dark: #0b0b0b;
+    --dark-ink: #f2f2f2;
+    --dark-muted: #8c8c8c;
+    --dark-faint: #333333;
+
+    --font: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+    color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html { overflow-x: clip; }
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 var(--fs) / var(--lh) var(--font);
+    text-transform: uppercase;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Everything uses the body size; hierarchy comes from layout, not size. */
+h1, h2, h3, h4, p, ul, ol, dl, table, figure, pre { margin: 0 0 var(--lh); }
+h1, h2, h3, h4 { font-size: inherit; font-weight: 400; }
+ul, ol { padding: 0; list-style: none; }
+li { padding-left: 2ch; text-indent: -2ch; }
+li::before { content: "- "; }
+
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+::selection { background: var(--ink); color: var(--paper); }
+
+/* ---------- Page frame ---------------------------------------------- */
+
+.sheet {
+    position: relative;
+    max-width: calc(var(--measure) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: calc(2 * var(--lh)) var(--gutter) 0;
+}
+
+/* ---------- Navigation ----------------------------------------------- */
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 2ch;
+    margin-bottom: calc(2 * var(--lh));
+}
+.nav .brand { text-decoration: none; }
+.nav .links { display: flex; flex-wrap: wrap; gap: 0 1ch; }
+.nav .links a { text-decoration: none; }
+.nav .links a::before { content: "["; }
+.nav .links a::after { content: "]"; }
+.nav .links a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.nav.no-brand { justify-content: flex-end; }
+
+/* ---------- Building blocks ------------------------------------------ */
+
+/* Short name block at the top of a page */
+.letterhead { margin-bottom: var(--lh); }
+.letterhead p { margin: 0; }
+
+/* Inverted black label: page titles and announcements */
+.label, h1 {
+    display: inline-block;
+    padding: 0 1ch;
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 -2px 0 var(--ink), 0 2px 0 var(--ink);
+}
+
+/* One-line facts under the home page name */
+.facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2ch; margin-bottom: var(--lh); }
+.facts span { white-space: nowrap; }
+
+/* Section heading: centered, like a form section title */
+.heading { text-align: center; }
+
+/* Row of "=" characters */
+.rule {
+    height: var(--lh);
+    margin: 0 0 var(--lh);
+    overflow: hidden;
+    white-space: nowrap;
+    user-select: none;
+}
+.rule::before {
+    content: "================================================================================================================================================================================================================================================";
+}
+
+.muted { color: var(--muted); }
+.center { text-align: center; }
+
+/* [BUTTON] links */
+.btn { text-decoration: none; white-space: nowrap; }
+.btn::before { content: "["; }
+.btn::after { content: "]"; }
+.actions { display: flex; flex-wrap: wrap; gap: 0 2ch; margin-bottom: var(--lh); }
+
+/* Two- or three-column table: label on the left, value on the right */
+.ledger { width: 100%; border-collapse: collapse; }
+.ledger caption { text-align: center; caption-side: top; }
+.ledger th, .ledger td { padding: 0 2ch 0 0; text-align: left; vertical-align: top; font-weight: 400; }
+.ledger th:last-child, .ledger td:last-child { padding-right: 0; width: 24ch; }
+.ledger tbody tr:hover { background: var(--ink); color: var(--paper); }
+.ledger tbody tr:hover a { color: inherit; background: none; }
+.ledger a { text-decoration: none; display: block; }
+/* Lined variant: rule under the header, divider between columns */
+.ledger.lined thead th { border-bottom: 1px solid var(--ink); }
+.ledger.lined tbody tr + tr td { border-top: 1px dotted var(--faint); }
+.ledger.lined th + th, .ledger.lined td + td { border-left: 1px solid var(--ink); padding-left: 2ch; }
+.ledger.lined th:first-child, .ledger.lined td:first-child { padding-left: 0; }
+
+/* Key/value variant: short label column, wide value column */
+.ledger.kv td:first-child { width: 14ch; }
+.ledger.kv td:last-child { width: auto; }
+
+/* Expandable row (used on the courses page) */
+.entry { margin: 0; }
+.entry:last-of-type { margin-bottom: var(--lh); }
+/* Small level marker inside a course section: High school, Lower/Upper division, Graduate */
+.tier {
+    display: flex;
+    align-items: center;
+    gap: 1ch;
+    height: var(--lh);
+    margin: 0;
+    padding-left: calc(3 * var(--fs));  /* lines up with the course code column */
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+}
+.tier::before { content: ""; width: 4ch; border-top: 1px dotted var(--muted); }
+.entry summary {
+    display: grid;
+    grid-template-columns: 3ch 16ch 1fr auto;
+    gap: 0 2ch;
+    cursor: pointer;
+    list-style: none;
+}
+.entry summary::-webkit-details-marker { display: none; }
+.entry summary::before { content: "[+]"; }
+.entry[open] summary::before { content: "[-]"; }
+.entry summary:hover { background: var(--ink); color: var(--paper); }
+.entry summary > :last-child { text-align: right; }
+.entry .body { padding: var(--lh) 0 var(--lh) 5ch; color: var(--muted); }
+.entry .body p { margin: 0 0 var(--lh); }
+.entry .body > :last-child { margin-bottom: 0; }
+
+/* Experience entries */
+.role header { display: flex; justify-content: space-between; gap: 0 2ch; flex-wrap: wrap; }
+.role h3 { margin: 0; }
+.role .org { margin: 0; color: var(--muted); }
+.role ul { margin-top: 0; }
+
+/* ---------- Experience timeline -------------------------------------
+   Rows are filled in by site.js from data-start / data-end (YYYY-MM).   */
+
+.timeline {
+    --label: 22ch;
+    position: relative;
+    margin-bottom: var(--lh);
+}
+.tl-row {
+    display: grid;
+    grid-template-columns: var(--label) 1fr;
+    height: var(--lh);
+    color: inherit;
+    text-decoration: none;
+}
+.tl-row > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-right: 1ch; }
+.tl-track { position: relative; }
+.tl-bar {
+    position: absolute;
+    top: 50%;
+    height: 7px;
+    transform: translateY(-50%);
+    left: calc(var(--s) * 100%);
+    width: max(4px, calc((var(--e) - var(--s)) * 100%));
+    background: var(--ink);
+}
+.tl-bar.future { background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px); }
+.tl-bar.open::after { content: "\2192"; position: absolute; right: -2ch; top: 50%; transform: translateY(-50%); line-height: 1; }
+a.tl-row:hover { background: var(--ink); color: var(--paper); }
+a.tl-row:hover .tl-bar { background: var(--paper); }
+a.tl-row:hover .tl-bar.future { background: repeating-linear-gradient(90deg, var(--paper) 0 2px, transparent 2px 5px); }
+.tl-row.group { margin-top: var(--lh); color: var(--muted); }
+.tl-row.axis { color: var(--muted); }
+.tl-tick { position: absolute; left: calc(var(--s) * 100%); padding-left: 0.5ch; white-space: nowrap; }
+.tl-ticks {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--label);
+    right: 0;
+    pointer-events: none;
+}
+.tl-ticks i { position: absolute; top: 0; bottom: 0; left: calc(var(--s) * 100%); border-left: 1px dotted var(--faint); }
+.tl-ticks i.now { border-left: 1px solid var(--ink); bottom: var(--lh); }  /* stop above the label */
+.tl-tick.now { padding-left: 0; transform: translateX(-50%); }   /* centered under the line */
+.tl-legend { display: flex; flex-wrap: wrap; gap: 0 3ch; color: var(--muted); margin-bottom: var(--lh); }
+.tl-legend .key { display: inline-block; width: 3ch; height: 7px; margin-right: 1ch; vertical-align: middle; background: var(--ink); }
+.tl-legend .key.future { background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px); }
+.tl-legend .key.now { width: 1px; height: 13px; }
+
+.role { scroll-margin-top: var(--lh); }
+.role:target header { background: var(--ink); color: var(--paper); }
+
+/* ---------- Dark full-width "exhibit" sections (project pages) ------- */
+
+.exhibit {
+    margin: 0 calc(50% - 50vw) calc(2 * var(--lh));
+    padding: calc(2 * var(--lh)) calc(50vw - 50%);
+    background: var(--dark);
+    color: var(--dark-ink);
+}
+.exhibit ::selection { background: var(--dark-ink); color: var(--dark); }
+.exhibit a:hover, .exhibit .btn:hover { background: var(--dark-ink); color: var(--dark); }
+.exhibit > :last-child { margin-bottom: 0; }
+.exhibit .muted { color: var(--dark-muted); }
+.exhibit .title { text-align: center; margin: 0; }
+.exhibit .subtitle { text-align: center; color: var(--dark-muted); margin: 0 0 var(--lh); }
+.exhibit .label { background: var(--dark-ink); color: var(--dark); box-shadow: 0 -2px 0 var(--dark-ink), 0 2px 0 var(--dark-ink); }
+
+/* Boxed cards inside an exhibit */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(30ch, 1fr));
+    gap: var(--lh) 2ch;
+    margin-bottom: var(--lh);
+}
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--lh) - 1px) 2ch;
+    border: 1px solid var(--dark-faint);
+    text-decoration: none;
+    color: inherit;
+}
+.card p { margin: 0; color: var(--dark-muted); }
+.card .card-head { display: flex; justify-content: space-between; margin-bottom: var(--lh); }
+.card .card-foot { margin-top: auto; padding-top: var(--lh); }
+a.card:hover { background: transparent; color: inherit; border-color: var(--dark-ink); }
+a.card:hover .card-foot { text-decoration: underline; }
+.card.placeholder { border-style: dashed; }
+
+/* Empty dashed slots: a placeholder for a future demo */
+.slots { display: flex; justify-content: center; gap: 1ch; margin-bottom: var(--lh); }
+.slots span { width: 6ch; height: calc(4 * var(--lh)); border: 1px dashed var(--dark-muted); }
+
+/* Dot-matrix name (filled in by site.js) */
+.dotname { display: block; width: 100%; height: auto; margin-bottom: var(--lh); }
+.dotname .off { fill: var(--faint); }
+.dotname .on { fill: var(--ink); }
+
+/* ---------- Footer --------------------------------------------------- */
+
+.footer { display: flex; justify-content: space-between; gap: 2ch; flex-wrap: wrap; padding-bottom: calc(2 * var(--lh)); }
+.footer p { margin: 0; }
+
+/* ---------- Small screens -------------------------------------------- */
+
+@media (max-width: 640px) {
+    :root { --fs: 13px; --lh: 19px; --gutter: 16px; }
+    .ledger th:last-child, .ledger td:last-child { width: auto; }
+    .entry summary { grid-template-columns: 3ch 1fr; }
+    .entry summary > :nth-child(2) { grid-column: 2; }
+    .entry summary > :last-child { grid-column: 2; text-align: left; color: var(--muted); }
+    .entry summary:hover > * { color: inherit; }
+    .entry .body { padding-left: 5ch; }
+    .grid { grid-template-columns: 1fr; }
+    /* Timeline: label on its own line above each bar */
+    .timeline { --label: 0px; }
+    .tl-row { grid-template-columns: 1fr; height: auto; }
+    .tl-row > span:first-child:empty { display: none; }
+    .tl-track { height: var(--lh); }
+    .tl-row.group .tl-track { display: none; }
+    .tl-bar.open::after { right: -1.5ch; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+/* Resume page: title + buttons on one line, PDF below */
+.resume-bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 2ch; margin-bottom: var(--lh); }
+.resume-bar h1, .resume-bar .actions { margin-bottom: 0; }
+.pdf {
+    display: block;
+    width: 100%;
+    aspect-ratio: 8.5 / 11;
+    margin-bottom: var(--lh);
+    border: 1px solid var(--ink);
+    background: var(--paper);
+}
+.pdf p { padding: var(--lh) 2ch; }
+.pdf-small { display: none; padding: var(--lh) 2ch; border: 1px dashed var(--ink); }
+
+/* Hidden visually, still read by screen readers */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap; border: 0;
+}
+
+/* Resume preview is unreadable on phones; show a link instead */
+@media (max-width: 640px) {
+    .pdf { display: none; }
+    .pdf-small { display: block; }
+}

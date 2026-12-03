@@ -9,8 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap">
-    <link rel="stylesheet" href="assets/style.css?v=5">
-    <script src="assets/site.js?v=5" defer></script>
+    <link rel="stylesheet" href="assets/style.css?v=22">
+    <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+    <script src="assets/site.js?v=28" defer></script>
 </head>
 <body>
 <div class="sheet">
@@ -21,6 +22,7 @@
             <a href="courses.html" aria-current="page">Courses</a>
             <a href="experience.html">Experience</a>
             <a href="resume.html">Resume</a>
+            <button class="theme-toggle" type="button" hidden>Dark</button>
         </div>
     </nav>
 
@@ -44,6 +46,17 @@
         </table>
 
         <div class="rule"></div>
+        <!-- Prerequisite map: drawn by site.js from the data-req / data-rec
+             attributes on the course entries below. -->
+        <section class="prereq" aria-labelledby="prereq-title" hidden>
+            <p class="heading" id="prereq-title">Prerequisite map</p>
+            <p class="muted">Each row is a term, oldest first. A line runs from a course down to a later course that required it; dotted lines are recommended, not required. The AP row is exam credit that counted as a prerequisite. Hover a course to trace its chain, or select it to jump to its description.</p>
+            <p class="pq-hint muted">Scroll sideways to see the whole map.</p>
+            <div class="pq-scroll">
+                <div class="pq-map" role="group" aria-label="Prerequisite map of UCLA courses by term"></div>
+            </div>
+            <div class="rule"></div>
+        </section>
         <section aria-labelledby="dept-1">
             <p class="heading" id="dept-1">Computer Science</p>
             <p class="tier">High school</p>
@@ -93,7 +106,7 @@
                         Abstract data types, object-oriented programming.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="COM SCI 31">
                 <summary><span>COM SCI 32</span><span>Introduction to Computer Science II</span><span>Spring 2024</span></summary>
                 <div class="body">
                     <p>Object-oriented software development.<br>
@@ -105,7 +118,7 @@
                         Searching and sorting.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="COM SCI 32">
                 <summary><span>COM SCI 33</span><span>Introduction to Computer Organization</span><span>Summer 2024</span></summary>
                 <div class="body">
                     <p>Introductory course on computer architecture, assembly language, and operating systems fundamentals.<br>
@@ -115,7 +128,7 @@
                         Operating systems concepts: processes and process management, I/O programming, memory management, file systems.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="COM SCI 31">
                 <summary><span>COM SCI 35L</span><span>Software Construction</span><span>Winter 2025</span></summary>
                 <div class="body">
                     <p>Fundamentals of tools and environments for software construction projects, particularly open-source platforms used in upper-division computer science courses.<br>
@@ -134,7 +147,7 @@
                 </div>
             </details>
             <p class="tier">Upper division</p>
-            <details class="entry">
+            <details class="entry" data-req="COM SCI 32, COM SCI 33, COM SCI 35L">
                 <summary><span>COM SCI 111</span><span>Operating Systems Principles</span><span>Fall 2025</span></summary>
                 <div class="body">
                     <p>Introduction to operating systems design and evaluation.<br>
@@ -147,7 +160,7 @@
                         Protection and security.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="COM SCI 111, COM SCI 131">
                 <summary><span>COM SCI 130</span><span>Software Engineering</span><span>Fall 2026</span></summary>
                 <div class="body">
                     <p>Structured programming, program specification, program proving.<br>
@@ -156,27 +169,27 @@
                         Program testing, team programming.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="COM SCI 33, COM SCI 35L">
                 <summary><span>COM SCI 131</span><span>Programming Languages</span><span>Winter 2026</span></summary>
                 <div class="body">
                     <p>Basic concepts in design and use of programming languages, including abstraction, modularity, control mechanisms, types, declarations, syntax, and semantics.<br>
                         Study of several different language paradigms, including functional, object-oriented, and logic programming.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="COM SCI 131">
                 <summary><span>COM SCI 132</span><span>Compiler Construction</span><span>Spring 2026</span></summary>
                 <div class="body">
                     <p>Compiler structure; lexical and syntactic analysis; semantic analysis and code generation; theory of parsing.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="COM SCI 32">
                 <summary><span>COM SCI 145</span><span>Introduction to Data Mining</span><span>Winter 2025</span></summary>
                 <div class="body">
                     <p>Introduction of basic concepts, algorithms, and techniques of data mining on different types of datasets including vector data, set data, sequence data, text data, and graph data.<br>
                         Hands-on project involving practice of mining useful knowledge from large data sets.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="COM SCI 180">
                 <summary><span>COM SCI 161</span><span>Fundamentals of Artificial Intelligence</span><span>Fall 2026</span></summary>
                 <div class="body">
                     <p>Problem solving and knowledge representation paradigms of artificial intelligence.<br>
@@ -186,21 +199,21 @@
                         Special topics in natural language processing, expert systems, vision, and parallel architectures.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="COM SCI 145" data-rec="COM SCI 35L">
                 <summary><span>COM SCI 162</span><span>Natural Language Processing</span><span>Spring 2025</span></summary>
                 <div class="body">
                     <p>Introduction to a wide range of natural language processing tasks, algorithms for effectively solving these problems, and methods of evaluating their performance.<br>
                         Focus on statistical and neural-network learning algorithms that train on text corpora to automatically acquire the knowledge needed to perform a task.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="COM SCI 32, MATH 61">
                 <summary><span>COM SCI 180</span><span>Introduction to Algorithms and Complexity</span><span>Spring 2025</span></summary>
                 <div class="body">
                     <p>Introduction to design and analysis of algorithms.<br>
                         Design techniques: divide-and-conquer, greedy method, dynamic programming; selection of prototypical algorithms; choice of data structures and representations; complexity measures: time, space, upper, lower bounds, asymptotic complexity; NP-completeness.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="COM SCI 180">
                 <summary><span>COM SCI 181</span><span>Theory of Computing</span><span>Fall 2025</span></summary>
                 <div class="body">
                     <p>Finite state machines, context-free languages, and pushdown automata.<br>
@@ -262,31 +275,31 @@
                 </div>
             </details>
             <p class="tier">Lower division</p>
-            <details class="entry">
+            <details class="entry" data-req="AP CALC BC">
                 <summary><span>MATH 32A</span><span>Calculus of Several Variables I</span><span>Winter 2024</span></summary>
                 <div class="body">
                     <p>Introduction to differential calculus of several variables, vector field theory.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="AP CALC BC, MATH 32A">
                 <summary><span>MATH 32B</span><span>Calculus of Several Variables II</span><span>Spring 2024</span></summary>
                 <div class="body">
                     <p>Introduction to integral calculus of several variables, line and surface integrals.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="MATH 32A">
                 <summary><span>MATH 33A</span><span>Linear Algebra and Applications</span><span>Spring 2024</span></summary>
                 <div class="body">
                     <p>Introduction to linear algebra: systems of linear equations, matrix algebra, linear independence, subspaces, bases and dimension, orthogonality, least-squares methods, determinants, eigenvalues and eigenvectors, matrix diagonalization, and symmetric matrices.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="AP CALC BC">
                 <summary><span>MATH 33B</span><span>Differential Equations</span><span>Fall 2024</span></summary>
                 <div class="body">
                     <p>First-order, linear differential equations; second-order, linear differential equations with constant coefficients; power series solutions; linear systems.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="AP CALC BC">
                 <summary><span>MATH 61</span><span>Introduction to Discrete Structures</span><span>Winter 2024</span></summary>
                 <div class="body">
                     <p>Discrete structures commonly used in computer science and mathematics, including sets and relations, permutations and combinations, graphs and trees, induction.</p>
@@ -299,7 +312,7 @@
                 </div>
             </details>
             <p class="tier">Upper division</p>
-            <details class="entry">
+            <details class="entry" data-req="AP CALC BC">
                 <summary><span>MATH 100</span><span>Problem Solving</span><span>Fall 2026</span></summary>
                 <div class="body">
                     <p>Problem-solving techniques and topics for the Putnam Examination and similar competitions.<br>
@@ -308,20 +321,20 @@
                         Problems in geometry, rational functions and polynomials, other nonroutine problems.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="MATH 32B, MATH 33A">
                 <summary><span>STATS 100A</span><span>Introduction to Probability</span><span>Fall 2024</span></summary>
                 <div class="body">
                     <p>Probability distributions, random variables, vectors, and expectation.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="MATH 33A">
                 <summary><span>MATH 115A</span><span>Linear Algebra</span><span>Fall 2024</span></summary>
                 <div class="body">
                     <p>Techniques of proof, abstract vector spaces, linear transformations, and matrices; determinants; inner product spaces; eigenvector theory.</p>
                 </div>
             </details>
             <p class="tier">Graduate</p>
-            <details class="entry">
+            <details class="entry" data-req="MATH 115A">
                 <summary><span>MATH 270A</span><span>Mathematical Aspects of Scientific Computing</span><span>Spring 2026</span></summary>
                 <div class="body">
                     <p>Mathematical modeling for computer applications, scientific programming languages, software development, graphics, implementation of numerical algorithms on different architectures, case studies.</p>
@@ -358,7 +371,7 @@
                 </div>
             </details>
             <p class="tier">Lower division</p>
-            <details class="entry">
+            <details class="entry" data-req="AP PHYS C: MECH, AP CALC BC, MATH 32A, MATH 32B">
                 <summary><span>PHYSICS 1B</span><span>Physics for Scientists and Engineers: Oscillations, Waves, Electric and Magnetic Fields</span><span>Summer 2024</span></summary>
                 <div class="body">
                     <p>Fluid mechanics, oscillation, mechanical waves, and sound.<br>
@@ -366,7 +379,7 @@
                         Currents and resistance, direct-current circuits.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="AP PHYS C: MECH, PHYSICS 1B, MATH 32A, MATH 32B, MATH 33A">
                 <summary><span>PHYSICS 1C</span><span>Physics for Scientists and Engineers: Electrodynamics, Optics, and Special Relativity</span><span>Fall 2024</span></summary>
                 <div class="body">
                     <p>Magnetic fields, Ampere's law, Faraday's law, inductance, and alternating current circuits.<br>
@@ -374,7 +387,7 @@
                         Special relativity.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="AP PHYS C: MECH, PHYSICS 1B, PHYSICS 1C">
                 <summary><span>PHYSICS 4BL</span><span>Physics Laboratory for Scientists and Engineers: Electricity and Magnetism</span><span>Winter 2025</span></summary>
                 <div class="body">
                     <p>Sound waves and electric circuits, measured with digital oscilloscopes and analyzed by Fourier transformation.<br>
@@ -388,7 +401,7 @@
         <section aria-labelledby="dept-3">
             <p class="heading" id="dept-3">Electrical and Computer Engineering</p>
             <p class="tier">Upper division</p>
-            <details class="entry">
+            <details class="entry" data-req="MATH 33A, MATH 33B">
                 <summary><span>EC ENGR 102</span><span>Systems and Signals</span><span>Winter 2025</span></summary>
                 <div class="body">
                     <p>Elements of differential equations, first- and second-order equations, variation of parameters method and method of undetermined coefficients, existence and uniqueness.<br>
@@ -400,7 +413,7 @@
                         Sampling theorem.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="STATS 100A, COM SCI 32, MATH 33A">
                 <summary><span>EC ENGR M146</span><span>Introduction to Machine Learning</span><span>Spring 2025</span></summary>
                 <div class="body">
                     <p>Introduction to breadth of data science.<br>
@@ -408,13 +421,13 @@
                         Topics include statistical foundations, regression, classification, kernel methods, clustering, expectation maximization, principal component analysis, decision theory, reinforcement learning and deep learning.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-rec="EC ENGR M146">
                 <summary><span>EC ENGR C147A</span><span>Neural Networks and Deep Learning I</span><span>Winter 2026</span></summary>
                 <div class="body">
                     <p>Review of machine learning concepts; maximum likelihood; supervised classification; neural network architectures; backpropagation; regularization and optimization for training neural networks; convolutional neural networks; practical CNN architectures; deep learning libraries in Python; recurrent neural networks, backpropagation through time, long short-term memory and gated recurrent units; variational autoencoders; generative adversarial networks; adversarial examples and training.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="EC ENGR C147A">
                 <summary><span>EC ENGR C147B</span><span>Neural Networks and Deep Learning II</span><span>Spring 2026</span></summary>
                 <div class="body">
                     <p>Covers topics in deep learning including deep generative modeling, transformers, and deep reinforcement learning.</p>
@@ -434,7 +447,7 @@
                         How data intersects with questions of justice, (in)equality, power, and freedom.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="CLUSTER 10A">
                 <summary><span>CLUSTER 10B</span><span>Data, Justice, and Society</span><span>Winter 2024</span></summary>
                 <div class="body">
                     <p>Ethics and justice in a data-driven society, through concrete case studies.<br>
@@ -442,7 +455,7 @@
                         Community-engaged models of using data skills for social justice.</p>
                 </div>
             </details>
-            <details class="entry">
+            <details class="entry" data-req="CLUSTER 10B">
                 <summary><span>CLUSTER 10CW</span><span>History and Philosophy of Language Models: From ChatBots to ChatGPT and Beyond</span><span>Spring 2024</span></summary>
                 <div class="body">
                     <p>History of language models, from early chatbots like ELIZA to the large language models behind generative AI.<br>
@@ -484,7 +497,7 @@
                 </div>
             </details>
             <p class="tier">Lower division</p>
-            <details class="entry">
+            <details class="entry" data-req="AP CALC BC">
                 <summary><span>CHEM 14A</span><span>General Chemistry for Life Scientists I</span><span>Fall 2023</span></summary>
                 <div class="body">
                     <p>Physical and general chemistry principles.<br>

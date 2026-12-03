@@ -9,8 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap">
-    <link rel="stylesheet" href="assets/style.css?v=5">
-    <script src="assets/site.js?v=5" defer></script>
+    <link rel="stylesheet" href="assets/style.css?v=22">
+    <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+    <script src="assets/site.js?v=28" defer></script>
 </head>
 <body>
 <div class="sheet">
@@ -21,6 +22,7 @@
             <a href="courses.html">Courses</a>
             <a href="experience.html" aria-current="page">Experience</a>
             <a href="resume.html">Resume</a>
+            <button class="theme-toggle" type="button" hidden>Dark</button>
         </div>
     </nav>
 
@@ -32,7 +34,7 @@
 
         <h1>Experience</h1>
 
-        <p class="tl-legend"><span><span class="key"></span>Done</span><span><span class="key future"></span>Upcoming</span><span><span class="key now"></span>Today</span></p>
+        <p class="tl-legend"><span><span class="key"></span>Done</span><span><span class="key future"></span>Upcoming</span></p>
 
         <div class="timeline" role="group" data-from="2022-01" data-to="2027-12" aria-label="Timeline of education and experience">
             <div class="tl-row group"><span>Education</span><div class="tl-track"></div></div>

@@ -230,6 +230,11 @@ a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
     text-decoration: none;
 }
 .tl-row > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-right: 1ch; }
+/* The lane being pointed at gets its name inverted, like the current page
+   in the nav. The padding is always there (and pulled back by the negative
+   margin) so the name doesn't move when it lights up. */
+.tl-row:not(.axis) > span:first-child { justify-self: start; max-width: calc(100% - 0.5ch); padding: 0 0.5ch; margin-left: -0.5ch; }
+.tl-row:not(.axis):hover > span:first-child { background: var(--ink); color: var(--paper); }
 .tl-track { position: relative; }
 /* One lane per group; lanes after the first get a half-line gap */
 .tl-row + .tl-row:not(.axis) { margin-top: calc(var(--lh) / 2); }

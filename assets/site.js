@@ -80,14 +80,22 @@
     });
 
     // ---- Experience timeline ---------------------------------------------
-    // <div class="timeline" role="group" data-from="2022-01" data-to="2027-12">
-    //   <a class="tl-row" href="#id"><span>Label</span>
-    //     <div class="tl-track"><span class="tl-bar" data-start="2024-06" data-end="2026-03"></span></div>
-    //   </a>
+    // One lane per group; each bar is a link to its entry below:
+    // <div class="timeline" role="group" data-from="2019-01" data-to="2027-12">
+    //   <div class="tl-row"><span>Research</span><div class="tl-track">
+    //     <a class="tl-bar" href="#id" data-start="2024-06" data-end="2026-03" data-label="UCLA · LLM Research"></a>
+    //   </div></div>
     // </div>
-    // Months are inclusive. Bars that start after today are drawn dotted,
-    // bars in progress are solid up to today and dotted after, and bars
-    // that run past data-to get an arrow.
+    // Months are inclusive: a bar runs from the start of its first month to
+    // the end of its last. If any other bar on the timeline ends the month
+    // this one starts (or starts the month it ends), the two meet in the
+    // middle of that month instead of overlapping. Bars that still overlap are stacked
+    // in thin tracks within the lane. Bars that start after today are drawn
+    // dotted, bars in progress are solid up to today and dotted after, and
+    // bars that run past data-to get an arrow. Pointing at a bar shows its
+    // name and dates in the .tl-caption line under the timeline; pointing
+    // anywhere else in a lane lists that lane's entries there instead, one
+    // per line, oldest first.
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const toIndex = (ym) => { const [y, m] = ym.split("-").map(Number); return y * 12 + (m - 1); };
     const fmt = (ym) => { const [y, m] = ym.split("-").map(Number); return `${MONTHS[m - 1]} ${y}`; };
@@ -100,25 +108,60 @@
         const now = today.getFullYear() * 12 + today.getMonth();
         const nowPos = now + today.getDate() / 31;   // today, as a fractional month
         const frac = (i) => Math.min(1, Math.max(0, (i - from) / span));
+        const caption = tl.parentElement.querySelector(".tl-caption");
+        const hint = caption && caption.textContent;
 
-        tl.querySelectorAll(".tl-bar[data-start]").forEach((bar) => {
-            const s = toIndex(bar.dataset.start);
-            const e = toIndex(bar.dataset.end) + 1;
-            bar.style.setProperty("--s", frac(s));
-            bar.style.setProperty("--e", frac(e));
-            if (s > now) {
-                bar.classList.add("future");
-            } else if (nowPos < e) {
-                // In progress: solid up to today, dotted after. --cut is how far
-                // along the bar today falls (0 to 1).
-                const cut = (frac(nowPos) - frac(s)) / (frac(e) - frac(s));
-                bar.classList.add("current");
-                bar.style.setProperty("--cut", Math.min(1, Math.max(0, cut)));
-            }
-            if (e > to) bar.classList.add("open");
-            const row = bar.closest(".tl-row");
-            if (row && !row.title) row.title = `${fmt(bar.dataset.start)} – ${fmt(bar.dataset.end)}`;
+        // Caption state: the lane the pointer is over (kept while it crosses
+        // the gaps between lanes) and the bar being pointed at or focused.
+        let laneText = null;
+        const rest = () => { if (caption) caption.textContent = laneText || hint; };
+        tl.addEventListener("mouseleave", () => { laneText = null; rest(); });
+
+        const allBars = [...tl.querySelectorAll(".tl-bar[data-start]")];
+        const shares = (bar, mine, theirs) => allBars.some((o) => o !== bar && o.dataset[theirs] === bar.dataset[mine]);
+        tl.querySelectorAll(".tl-track").forEach((track) => {
+            const bars = [...track.querySelectorAll(".tl-bar[data-start]")];
+            const lanes = [];   // end of the last bar in each stacked track
+            bars.map((bar) => {
+                const s = toIndex(bar.dataset.start) + (shares(bar, "start", "end") ? 0.5 : 0);
+                const e = toIndex(bar.dataset.end) + (shares(bar, "end", "start") ? 0.5 : 1);
+                return { bar, s, e };
+            }).sort((x, y) => x.s - y.s).forEach(({ bar, s, e }) => {
+                bar.style.setProperty("--s", frac(s));
+                bar.style.setProperty("--e", frac(e));
+                let k = lanes.findIndex((end) => end <= s);
+                if (k < 0) { k = lanes.length; lanes.push(e); } else lanes[k] = e;
+                bar.style.setProperty("--k", k);
+                if (toIndex(bar.dataset.start) > now) {
+                    bar.classList.add("future");
+                } else if (nowPos < e) {
+                    // In progress: solid up to today, dotted after. --cut is how far
+                    // along the bar today falls (0 to 1).
+                    const cut = (frac(nowPos) - frac(s)) / (frac(e) - frac(s));
+                    bar.classList.add("current");
+                    bar.style.setProperty("--cut", Math.min(1, Math.max(0, cut)));
+                }
+                if (e > to) bar.classList.add("open");
+                const text = `${bar.dataset.label || ""}: ${fmt(bar.dataset.start)} – ${fmt(bar.dataset.end)}`;
+                bar.title = text;
+                bar.setAttribute("aria-label", text);
+                if (caption) {
+                    const show = () => { caption.textContent = text; };
+                    bar.addEventListener("mouseenter", show);
+                    bar.addEventListener("focus", show);
+                    bar.addEventListener("mouseleave", rest);
+                    bar.addEventListener("blur", rest);
+                }
+            });
+            const row = track.parentElement;
+            row.style.setProperty("--n", Math.max(1, lanes.length));
+            // Labels padded to the same width so the dates line up.
+            const sorted = [...bars].sort((a, b) => toIndex(a.dataset.start) - toIndex(b.dataset.start));
+            const width = Math.max(...sorted.map((b) => b.dataset.label.length));
+            const list = sorted.map((b) => `${b.dataset.label.padEnd(width)}   ${fmt(b.dataset.start)} – ${fmt(b.dataset.end)}`).join("\n");
+            row.addEventListener("mouseenter", () => { laneText = list; rest(); });
         });
+
 
         // Year labels on top, a "now" label underneath, and faint vertical lines.
         const axisRow = (cls) => {

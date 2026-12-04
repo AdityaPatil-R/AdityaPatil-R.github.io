@@ -231,27 +231,36 @@ a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 }
 .tl-row > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-right: 1ch; }
 .tl-track { position: relative; }
-.tl-bar {
+/* One lane per group; lanes after the first get a half-line gap */
+.tl-row + .tl-row:not(.axis) { margin-top: calc(var(--lh) / 2); }
+/* Bars are links. ".timeline" in front keeps the site-wide a:hover style
+   from repainting them. --k is the stacked track (set by site.js when bars
+   in a lane overlap) and --n the number of tracks in that lane. */
+.timeline .tl-bar {
     position: absolute;
-    top: 50%;
+    top: calc(50% + (var(--k, 0) - (var(--n, 1) - 1) / 2) * 9px);
     height: 7px;
     transform: translateY(-50%);
-    left: calc(var(--s) * 100%);
-    width: max(4px, calc((var(--e) - var(--s)) * 100%));
-    --c: var(--ink);          /* bar color; flips on hover */
+    left: calc(var(--s) * 100% + 1.5px);   /* 3px gap between bars that touch */
+    width: max(4px, calc((var(--e) - var(--s)) * 100% - 3px));
+    --c: var(--ink);
     background: var(--c);
+    color: var(--ink);
 }
-.tl-bar.future { background: repeating-linear-gradient(90deg, var(--c) 0 2px, transparent 2px 5px); }
+.timeline .tl-bar::before { content: ""; position: absolute; inset: -3px 0; }   /* bigger target */
+.timeline .tl-bar.future { background: repeating-linear-gradient(90deg, var(--c) 0 2px, transparent 2px 5px); }
 /* In progress: solid up to today (--cut, set by site.js), dotted after */
-.tl-bar.current {
+.timeline .tl-bar.current {
     background:
         linear-gradient(90deg, var(--c) 0 calc(var(--cut) * 100%), transparent 0),
         repeating-linear-gradient(90deg, var(--c) 0 2px, transparent 2px 5px);
 }
-.tl-bar.open::after { content: "\2192"; position: absolute; right: -2ch; top: 50%; transform: translateY(-50%); line-height: 1; }
-a.tl-row:hover { background: var(--ink); color: var(--paper); }
-a.tl-row:hover .tl-bar { --c: var(--paper); }
-.tl-row.group { margin-top: var(--lh); color: var(--muted); }
+.timeline .tl-bar.open::after { content: "\2192"; position: absolute; right: -2ch; top: 50%; transform: translateY(-50%); line-height: 1; }
+/* Pointing at a lane (its name or the space around its bars) greys all
+   its bars; pointing at a bar greys just that bar */
+.tl-row:hover:not(:has(.tl-bar:hover)) .tl-bar,
+.timeline .tl-bar:hover { opacity: 0.3; }
+.timeline .tl-bar:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .tl-row.axis { color: var(--muted); }
 .tl-tick { position: absolute; left: calc(var(--s) * 100%); padding-left: 0.5ch; white-space: nowrap; }
 .tl-ticks {
@@ -265,6 +274,8 @@ a.tl-row:hover .tl-bar { --c: var(--paper); }
 .tl-ticks i { position: absolute; top: 0; bottom: 0; left: calc(var(--s) * 100%); border-left: 1px dotted var(--faint); }
 .tl-ticks i.now { border-left: 1px solid var(--ink); bottom: var(--lh); }  /* stop above the label */
 .tl-tick.now { padding-left: 0; transform: translateX(-50%); }   /* centered under the line */
+/* Lane listings in the caption are one entry per line */
+.tl-caption { white-space: pre-wrap; }
 .tl-legend { display: flex; flex-wrap: wrap; gap: 0 3ch; color: var(--muted); margin-bottom: var(--lh); }
 .tl-legend .key { display: inline-block; width: 3ch; height: 7px; margin-right: 1ch; vertical-align: middle; background: var(--ink); }
 .tl-legend .key.future { background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px); }
@@ -375,8 +386,7 @@ a.card:hover .card-foot { text-decoration: underline; }
     .tl-row { grid-template-columns: 1fr; height: auto; }
     .tl-row > span:first-child:empty { display: none; }
     .tl-track { height: var(--lh); }
-    .tl-row.group .tl-track { display: none; }
-    .tl-bar.open::after { right: -1.5ch; }
+    .timeline .tl-bar.open::after { right: -1.5ch; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
